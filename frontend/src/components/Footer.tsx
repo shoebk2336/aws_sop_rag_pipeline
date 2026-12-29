@@ -11,19 +11,13 @@ export function Footer() {
             aria-hidden="true"
           />
           <span className="font-semibold text-[#0F172A]">
-            Designed by: Shoeb M Khan
-          </span>
-          <span className="text-[#0F766E]" aria-hidden="true">
-            •
-          </span>
-          <span className="font-medium text-[#115E59]">
-            AWS Data Engineer
+            Designed by: Shoeb M Khan (AWS Data engineer)
           </span>
           <span className="hidden text-[#94A3B8] sm:inline" aria-hidden="true">
             |
           </span>
-          <span className="text-[#475569]">
-            AWS RAG Pipeline (S3 · Bedrock · Lambda · API Gateway)
+          <span className="font-medium text-[#115E59]">
+            AWS RAG Pipeline (S3 · Bedrock · Lambda · DynamoDB · API Gateway)
           </span>
         </div>
 

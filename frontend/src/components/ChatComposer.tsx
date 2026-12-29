@@ -5,12 +5,13 @@ import {
   type KeyboardEvent,
   type RefObject,
 } from "react";
-import { AlertCircle, ArrowUp, Loader2 } from "lucide-react";
+import { AlertCircle, ArrowUp, Loader2, RotateCcw } from "lucide-react";
 
 type ChatComposerProps = {
   value: string;
   onChange: (value: string) => void;
   onSubmit: () => void;
+  onRetry?: () => void;
   isLoading: boolean;
   error: string | null;
   inputRef: RefObject<HTMLTextAreaElement | null>;
@@ -22,6 +23,7 @@ export function ChatComposer({
   value,
   onChange,
   onSubmit,
+  onRetry,
   isLoading,
   error,
   inputRef,
@@ -60,14 +62,27 @@ export function ChatComposer({
         {error && (
           <div
             role="alert"
-            className="mb-2.5 flex items-start gap-2 rounded-[12px] border border-[#B91C1C]/20 bg-[#FEF2F2] px-3.5 py-2.5 text-[13px] text-[#B91C1C]"
+            className="mb-2.5 flex items-center justify-between gap-3 rounded-[12px] border border-[#B91C1C]/20 bg-[#FEF2F2] px-3.5 py-2.5 text-[13px] text-[#B91C1C]"
           >
-            <AlertCircle
-              className="mt-0.5 h-4 w-4 shrink-0"
-              strokeWidth={1.9}
-              aria-hidden="true"
-            />
-            <span>{error}</span>
+            <div className="flex min-w-0 items-start gap-2">
+              <AlertCircle
+                className="mt-0.5 h-4 w-4 shrink-0"
+                strokeWidth={1.9}
+                aria-hidden="true"
+              />
+              <span>{error}</span>
+            </div>
+            {onRetry && (
+              <button
+                type="button"
+                onClick={onRetry}
+                disabled={isLoading}
+                className="inline-flex shrink-0 items-center gap-1 rounded-[8px] border border-[#B91C1C]/25 bg-[#FFFFFF] px-2.5 py-1 text-[12px] font-medium text-[#B91C1C] transition-colors hover:bg-[#FEE2E2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C] disabled:opacity-50"
+              >
+                <RotateCcw className="h-3 w-3" strokeWidth={2} aria-hidden="true" />
+                <span>Retry</span>
+              </button>
+            )}
           </div>
         )}
 
